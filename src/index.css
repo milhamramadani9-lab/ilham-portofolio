@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg-color);
+  --color-secondary: var(--bg-secondary);
+  --color-card: var(--card-color);
+  --color-border: var(--border-color);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: var(--accent-color);
+  --color-accent-reverse: var(--accent-reverse);
+  --color-highlight: var(--highlight-color);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg-color: #0A0A0A;
+    --bg-secondary: #111111;
+    --card-color: rgba(255, 255, 255, 0.04);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #FFFFFF;
+    --text-secondary: #B5B5B5;
+    --accent-color: #FFFFFF;
+    --accent-reverse: #000000;
+    --highlight-color: #D4AF37;
+    
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-nav: rgba(10, 10, 10, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glow-color: rgba(255, 255, 255, 0.3);
+    --shadow-color: rgba(255, 255, 255, 0.05);
+    
+    --noise-opacity: 0.03;
+    --grid-color: rgba(255, 255, 255, 0.02);
+    
+    --selection-bg: rgba(255, 255, 255, 0.2);
+    --selection-text: #FFFFFF;
+  }
+
+  .light {
+    --bg-color: #FAFAFA;
+    --bg-secondary: #F3F4F6;
+    --card-color: rgba(0, 0, 0, 0.03);
+    --border-color: rgba(0, 0, 0, 0.08);
+    --text-primary: #111111;
+    --text-secondary: #555555;
+    --accent-color: #000000;
+    --accent-reverse: #FFFFFF;
+    --highlight-color: #D4AF37;
+    
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-nav: rgba(250, 250, 250, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --glow-color: rgba(0, 0, 0, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.05);
+
+    --noise-opacity: 0.06;
+    --grid-color: rgba(0, 0, 0, 0.03);
+
+    --selection-bg: rgba(0, 0, 0, 0.1);
+    --selection-text: #000000;
+  }
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+  
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-text);
+  }
+}
+
+@layer utilities {
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: var(--noise-opacity);
+  }
+  .bg-grid {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+                      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  }
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+  .glass-nav {
+    background: var(--glass-nav);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .text-glow {
+    text-shadow: 0 0 20px var(--glow-color);
+  }
+}
